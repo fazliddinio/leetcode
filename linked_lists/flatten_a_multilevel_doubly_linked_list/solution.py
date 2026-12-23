@@ -11,6 +11,14 @@ Brute: O(n) — Recursive DFS flattening child subtrees then stitching back.
 from typing import Optional
 
 
+class Node:
+    def __init__(self, val, prev=None, next=None, child=None):
+        self.val = val
+        self.prev = prev
+        self.next = next
+        self.child = child
+
+
 class Solution:
 
     def flatten(self, head: 'Optional[Node]') -> 'Optional[Node]':

@@ -1,15 +1,20 @@
 import pytest
-from solution import Solution
+from helpers import linked_list, list_values
+from solution import ListNode, Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_mergeTwoLists_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_mergeTwoLists_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("list1", "list2", "expected"),
+    [
+        ([1, 2, 4], [1, 3, 4], [1, 1, 2, 3, 4, 4]),
+        ([], [], []),
+        ([], [0], [0]),
+    ],
+)
+def test_examples(list1, list2, expected):
+    assert (
+        list_values(
+            Solution().mergeTwoLists(linked_list(ListNode, list1), linked_list(ListNode, list2))
+        )
+        == expected
+    )

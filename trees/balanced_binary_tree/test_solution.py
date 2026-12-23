@@ -1,15 +1,15 @@
 import pytest
-from solution import Solution
+from helpers import tree
+from solution import Solution, TreeNode
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_isBalanced_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_isBalanced_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("root", "expected"),
+    [
+        ([3, 9, 20, None, None, 15, 7], True),
+        ([1, 2, 2, 3, 3, None, None, 4, 4], False),
+        ([], True),
+    ],
+)
+def test_examples(root, expected):
+    assert Solution().isBalanced(tree(TreeNode, root)) is expected

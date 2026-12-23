@@ -1,15 +1,29 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_numIslands_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_numIslands_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("grid", "expected"),
+    [
+        (
+            [
+                ["1", "1", "1", "1", "0"],
+                ["1", "1", "0", "1", "0"],
+                ["1", "1", "0", "0", "0"],
+                ["0", "0", "0", "0", "0"],
+            ],
+            1,
+        ),
+        (
+            [
+                ["1", "1", "0", "0", "0"],
+                ["1", "1", "0", "0", "0"],
+                ["0", "0", "1", "0", "0"],
+                ["0", "0", "0", "1", "1"],
+            ],
+            3,
+        ),
+    ],
+)
+def test_examples(grid, expected):
+    assert Solution().numIslands(grid) == expected

@@ -1,15 +1,14 @@
 import pytest
-from solution import Solution
+from helpers import tree
+from solution import Solution, TreeNode
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_kthSmallest_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_kthSmallest_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("root", "k", "expected"),
+    [
+        ([3, 1, 4, None, 2], 1, 1),
+        ([5, 3, 6, 2, 4, None, None, 1], 3, 3),
+    ],
+)
+def test_examples(root, k, expected):
+    assert Solution().kthSmallest(tree(TreeNode, root), k) == expected

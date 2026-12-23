@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_isInterleave_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_isInterleave_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s1", "s2", "s3", "expected"),
+    [
+        ("aabcc", "dbbca", "aadbbcbcac", True),
+        ("aabcc", "dbbca", "aadbbbaccc", False),
+        ("", "", "", True),
+    ],
+)
+def test_examples(s1, s2, s3, expected):
+    assert Solution().isInterleave(s1, s2, s3) is expected

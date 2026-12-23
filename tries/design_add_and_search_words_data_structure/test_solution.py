@@ -1,9 +1,22 @@
 import pytest
-from solution import Solution
+from solution import WordDictionary
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_dummy(solution):
-    pass
+@pytest.mark.parametrize(
+    ("word", "found"),
+    [
+        ("pad", False),
+        ("bad", True),
+        (".ad", True),
+        ("b..", True),
+        ("...", True),
+        ("..", False),
+        ("....", False),
+        ("ba", False),
+    ],
+)
+def test_search(word, found):
+    words = WordDictionary()
+    for added in ("bad", "dad", "mad"):
+        words.addWord(added)
+    assert words.search(word) is found

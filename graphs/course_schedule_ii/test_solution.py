@@ -1,15 +1,15 @@
 import pytest
+from helpers import any_order
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_findOrder_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_findOrder_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("numCourses", "prerequisites", "expected"),
+    [
+        (2, [[1, 0]], [0, 1]),
+        (4, [[1, 0], [2, 0], [3, 1], [3, 2]], [0, 2, 1, 3]),
+        (1, [], [0]),
+    ],
+)
+def test_examples(numCourses, prerequisites, expected):
+    assert any_order(Solution().findOrder(numCourses, prerequisites)) == any_order(expected)

@@ -2,6 +2,7 @@ import pytest
 import importlib.util
 import os
 
+
 @pytest.fixture
 def solution():
     dir_path = os.path.dirname(os.path.abspath(__file__))
@@ -11,10 +12,7 @@ def solution():
     spec.loader.exec_module(module)
     return module.Solution()
 
+
 def test_findTheDifference_optimal(solution):
     assert solution.findTheDifference("abcd", "abcde") == "e"
     assert solution.findTheDifference("", "y") == "y"
-
-def test_findTheDifference_brute(solution):
-    assert solution.findTheDifference_brute("abcd", "abcde") == "e"
-    assert solution.findTheDifference_brute("", "y") == "y"

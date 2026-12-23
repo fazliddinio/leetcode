@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_orangesRotting_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_orangesRotting_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("grid", "expected"),
+    [
+        ([[2, 1, 1], [1, 1, 0], [0, 1, 1]], 4),
+        ([[2, 1, 1], [0, 1, 1], [1, 0, 1]], -1),
+        ([[0, 2]], 0),
+    ],
+)
+def test_examples(grid, expected):
+    assert Solution().orangesRotting(grid) == expected

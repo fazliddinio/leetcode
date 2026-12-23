@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_eraseOverlapIntervals_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_eraseOverlapIntervals_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("intervals", "expected"),
+    [
+        ([[1, 2], [2, 3], [3, 4], [1, 3]], 1),
+        ([[1, 2], [1, 2], [1, 2]], 2),
+        ([[1, 2], [2, 3]], 0),
+    ],
+)
+def test_examples(intervals, expected):
+    assert Solution().eraseOverlapIntervals(intervals) == expected

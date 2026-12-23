@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_numDistinct_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_numDistinct_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "t", "expected"),
+    [
+        ("rabbbit", "rabbit", 3),
+        ("babgbag", "bag", 5),
+    ],
+)
+def test_examples(s, t, expected):
+    assert Solution().numDistinct(s, t) == expected

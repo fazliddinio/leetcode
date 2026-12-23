@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_leastBricks_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_leastBricks_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("wall", "expected"),
+    [
+        ([[1, 2, 2, 1], [3, 1, 2], [1, 3, 2], [2, 4], [3, 1, 2], [1, 3, 1, 1]], 2),
+        ([[1], [1], [1]], 3),
+    ],
+)
+def test_examples(wall, expected):
+    assert Solution().leastBricks(wall) == expected

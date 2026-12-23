@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_combinationSum4_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_combinationSum4_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "target", "expected"),
+    [
+        ([1, 2, 3], 4, 7),
+        ([9], 3, 0),
+    ],
+)
+def test_examples(nums, target, expected):
+    assert Solution().combinationSum4(nums, target) == expected

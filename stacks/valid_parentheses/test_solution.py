@@ -1,15 +1,16 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_isValid_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_isValid_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "expected"),
+    [
+        ("()", True),
+        ("()[]{}", True),
+        ("(]", False),
+        ("([])", True),
+        ("([)]", False),
+    ],
+)
+def test_examples(s, expected):
+    assert Solution().isValid(s) is expected

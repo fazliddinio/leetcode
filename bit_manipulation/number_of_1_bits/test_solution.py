@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_hammingWeight_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_hammingWeight_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (11, 3),
+        (128, 1),
+        (2147483645, 30),
+    ],
+)
+def test_examples(n, expected):
+    assert Solution().hammingWeight(n) == expected

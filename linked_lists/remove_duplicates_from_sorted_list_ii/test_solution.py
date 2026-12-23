@@ -1,15 +1,14 @@
 import pytest
-from solution import Solution
+from helpers import linked_list, list_values
+from solution import ListNode, Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_deleteDuplicates_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_deleteDuplicates_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("head", "expected"),
+    [
+        ([1, 2, 3, 3, 4, 4, 5], [1, 2, 5]),
+        ([1, 1, 1, 2, 3], [2, 3]),
+    ],
+)
+def test_examples(head, expected):
+    assert list_values(Solution().deleteDuplicates(linked_list(ListNode, head))) == expected

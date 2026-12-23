@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_lastStoneWeight_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_lastStoneWeight_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("stones", "expected"),
+    [
+        ([2, 7, 4, 1, 8, 1], 1),
+        ([1], 1),
+    ],
+)
+def test_examples(stones, expected):
+    assert Solution().lastStoneWeight(stones) == expected

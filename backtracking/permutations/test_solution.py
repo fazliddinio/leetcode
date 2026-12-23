@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_permute_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_permute_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "expected"),
+    [
+        ([1, 2, 3], [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]),
+        ([0, 1], [[0, 1], [1, 0]]),
+        ([1], [[1]]),
+    ],
+)
+def test_examples(nums, expected):
+    assert Solution().permute(nums) == expected

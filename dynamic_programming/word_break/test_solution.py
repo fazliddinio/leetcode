@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_wordBreak_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_wordBreak_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "wordDict", "expected"),
+    [
+        ("leetcode", ["leet", "code"], True),
+        ("applepenapple", ["apple", "pen"], True),
+        ("catsandog", ["cats", "dog", "sand", "and", "cat"], False),
+    ],
+)
+def test_examples(s, wordDict, expected):
+    assert Solution().wordBreak(s, wordDict) is expected

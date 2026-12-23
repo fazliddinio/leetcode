@@ -1,21 +1,14 @@
 import pytest
-import importlib.util
-import os
+from solution import Solution
 
-@pytest.fixture
-def solution():
-    dir_path = os.path.dirname(os.path.abspath(__file__))
-    file_path = os.path.join(dir_path, "solution.py")
-    spec = importlib.util.spec_from_file_location("local_solution", file_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.Solution()
 
-def test_reverseString_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_reverseString_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "expected"),
+    [
+        (["h", "e", "l", "l", "o"], ["o", "l", "l", "e", "h"]),
+        (["H", "a", "n", "n", "a", "h"], ["h", "a", "n", "n", "a", "H"]),
+    ],
+)
+def test_examples(s, expected):
+    Solution().reverseString(s)
+    assert s == expected

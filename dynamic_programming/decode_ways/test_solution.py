@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_numDecodings_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_numDecodings_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "expected"),
+    [
+        ("12", 2),
+        ("226", 3),
+        ("06", 0),
+    ],
+)
+def test_examples(s, expected):
+    assert Solution().numDecodings(s) == expected

@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_insert_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_insert_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("intervals", "newInterval", "expected"),
+    [
+        ([[1, 3], [6, 9]], [2, 5], [[1, 5], [6, 9]]),
+        ([[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8], [[1, 2], [3, 10], [12, 16]]),
+    ],
+)
+def test_examples(intervals, newInterval, expected):
+    assert Solution().insert(intervals, newInterval) == expected

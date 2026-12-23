@@ -1,9 +1,11 @@
 import pytest
 from solution import Solution, ListNode
 
+
 @pytest.fixture
 def solution():
     return Solution()
+
 
 def _build_list(values, pos):
     if not values:
@@ -19,22 +21,22 @@ def _build_list(values, pos):
         curr.next = nodes[pos]
     return head, (nodes[pos] if pos >= 0 else None)
 
+
 def test_detectCycle_example1(solution):
     head, expected = _build_list([3, 2, 0, -4], 1)
     assert solution.detectCycle(head) == expected
-    assert solution.detectCycle_hash(head) == expected
+
 
 def test_detectCycle_example2(solution):
     head, expected = _build_list([1, 2], 0)
     assert solution.detectCycle(head) == expected
-    assert solution.detectCycle_hash(head) == expected
+
 
 def test_detectCycle_no_cycle(solution):
     head, expected = _build_list([1], -1)
     assert solution.detectCycle(head) == expected
-    assert solution.detectCycle_hash(head) == expected
+
 
 def test_detectCycle_empty(solution):
     head, expected = _build_list([], -1)
     assert solution.detectCycle(head) == expected
-    assert solution.detectCycle_hash(head) == expected

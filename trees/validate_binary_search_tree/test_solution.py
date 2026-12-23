@@ -1,15 +1,14 @@
 import pytest
-from solution import Solution
+from helpers import tree
+from solution import Solution, TreeNode
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_isValidBST_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_isValidBST_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("root", "expected"),
+    [
+        ([2, 1, 3], True),
+        ([5, 1, 4, None, None, 3, 6], False),
+    ],
+)
+def test_examples(root, expected):
+    assert Solution().isValidBST(tree(TreeNode, root)) is expected

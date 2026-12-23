@@ -22,6 +22,17 @@ A collection of clean, optimized Python solutions for LeetCode problems, organiz
 - [Tries](tries/)
 - [Two Pointers](two_pointers/)
 
+## Tests
+
+All 222 solutions are tested against the examples from their problem, plus edge cases for some. With
+[uv](https://docs.astral.sh/uv/) installed, run them all from this folder:
+
+```bash
+uvx pytest
+```
+
+To run a single one, add its folder: `uvx pytest arrays/two_sum`.
+
 ## Solution Format
 
 Each solution is structured for readability and interview preparation:

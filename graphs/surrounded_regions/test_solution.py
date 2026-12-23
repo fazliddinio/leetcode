@@ -1,15 +1,27 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_solve_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_solve_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("board", "expected"),
+    [
+        (
+            [
+                ["X", "X", "X", "X"],
+                ["X", "O", "O", "X"],
+                ["X", "X", "O", "X"],
+                ["X", "O", "X", "X"],
+            ],
+            [
+                ["X", "X", "X", "X"],
+                ["X", "X", "X", "X"],
+                ["X", "X", "X", "X"],
+                ["X", "O", "X", "X"],
+            ],
+        ),
+        ([["X"]], [["X"]]),
+    ],
+)
+def test_examples(board, expected):
+    Solution().solve(board)
+    assert board == expected

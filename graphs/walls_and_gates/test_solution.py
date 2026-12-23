@@ -1,15 +1,22 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_wallsAndGates_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_wallsAndGates_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("rooms", "expected"),
+    [
+        (
+            [
+                [2147483647, -1, 0, 2147483647],
+                [2147483647, 2147483647, 2147483647, -1],
+                [2147483647, -1, 2147483647, -1],
+                [0, -1, 2147483647, 2147483647],
+            ],
+            [[3, -1, 0, 1], [2, 2, 1, -1], [1, -1, 2, -1], [0, -1, 3, 4]],
+        ),
+        ([[-1]], [[-1]]),
+    ],
+)
+def test_examples(rooms, expected):
+    Solution().wallsAndGates(rooms)
+    assert rooms == expected

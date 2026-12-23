@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_findKthLargest_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_findKthLargest_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "k", "expected"),
+    [
+        ([3, 2, 1, 5, 6, 4], 2, 5),
+        ([3, 2, 3, 1, 2, 4, 5, 5, 6], 4, 4),
+    ],
+)
+def test_examples(nums, k, expected):
+    assert Solution().findKthLargest(nums, k) == expected

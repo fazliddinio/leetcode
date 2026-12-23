@@ -1,15 +1,14 @@
 import pytest
+from helpers import any_order
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_kClosest_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_kClosest_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("points", "k", "expected"),
+    [
+        ([[1, 3], [-2, 2]], 1, [[-2, 2]]),
+        ([[3, 3], [5, -1], [-2, 4]], 2, [[3, 3], [-2, 4]]),
+    ],
+)
+def test_examples(points, k, expected):
+    assert any_order(Solution().kClosest(points, k)) == any_order(expected)

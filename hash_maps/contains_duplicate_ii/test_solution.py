@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_containsNearbyDuplicate_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_containsNearbyDuplicate_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "k", "expected"),
+    [
+        ([1, 2, 3, 1], 3, True),
+        ([1, 0, 1, 1], 1, True),
+        ([1, 2, 3, 1, 2, 3], 2, False),
+    ],
+)
+def test_examples(nums, k, expected):
+    assert Solution().containsNearbyDuplicate(nums, k) is expected

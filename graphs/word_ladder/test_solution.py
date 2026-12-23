@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_ladderLength_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_ladderLength_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("beginWord", "endWord", "wordList", "expected"),
+    [
+        ("hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"], 5),
+        ("hit", "cog", ["hot", "dot", "dog", "lot", "log"], 0),
+    ],
+)
+def test_examples(beginWord, endWord, wordList, expected):
+    assert Solution().ladderLength(beginWord, endWord, wordList) == expected

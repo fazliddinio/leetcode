@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_largestRectangleArea_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_largestRectangleArea_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("heights", "expected"),
+    [
+        ([2, 1, 5, 6, 2, 3], 10),
+        ([2, 4], 4),
+    ],
+)
+def test_examples(heights, expected):
+    assert Solution().largestRectangleArea(heights) == expected

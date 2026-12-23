@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_findTargetSumWays_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_findTargetSumWays_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "target", "expected"),
+    [
+        ([1, 1, 1, 1, 1], 3, 5),
+        ([1], 1, 1),
+    ],
+)
+def test_examples(nums, target, expected):
+    assert Solution().findTargetSumWays(nums, target) == expected

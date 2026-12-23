@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_minDistance_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_minDistance_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("word1", "word2", "expected"),
+    [
+        ("horse", "ros", 3),
+        ("intention", "execution", 5),
+    ],
+)
+def test_examples(word1, word2, expected):
+    assert Solution().minDistance(word1, word2) == expected

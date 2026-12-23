@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_coinChange_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_coinChange_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("coins", "amount", "expected"),
+    [
+        ([1, 2, 5], 11, 3),
+        ([2], 3, -1),
+        ([1], 0, 0),
+    ],
+)
+def test_examples(coins, amount, expected):
+    assert Solution().coinChange(coins, amount) == expected

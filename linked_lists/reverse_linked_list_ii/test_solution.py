@@ -1,15 +1,16 @@
 import pytest
-from solution import Solution
+from helpers import linked_list, list_values
+from solution import ListNode, Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_reverseBetween_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_reverseBetween_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("head", "left", "right", "expected"),
+    [
+        ([1, 2, 3, 4, 5], 2, 4, [1, 4, 3, 2, 5]),
+        ([5], 1, 1, [5]),
+    ],
+)
+def test_examples(head, left, right, expected):
+    assert (
+        list_values(Solution().reverseBetween(linked_list(ListNode, head), left, right)) == expected
+    )

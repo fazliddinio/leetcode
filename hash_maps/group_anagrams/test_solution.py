@@ -1,15 +1,18 @@
 import pytest
+from helpers import any_order
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_groupAnagrams_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_groupAnagrams_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("strs", "expected"),
+    [
+        (
+            ["eat", "tea", "tan", "ate", "nat", "bat"],
+            [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]],
+        ),
+        ([""], [[""]]),
+        (["a"], [["a"]]),
+    ],
+)
+def test_examples(strs, expected):
+    assert any_order(Solution().groupAnagrams(strs)) == any_order(expected)

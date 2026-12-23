@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_findRedundantConnection_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_findRedundantConnection_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("edges", "expected"),
+    [
+        ([[1, 2], [1, 3], [2, 3]], [2, 3]),
+        ([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]], [1, 4]),
+    ],
+)
+def test_examples(edges, expected):
+    assert Solution().findRedundantConnection(edges) == expected

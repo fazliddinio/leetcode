@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_calPoints_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_calPoints_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("operations", "expected"),
+    [
+        (["5", "2", "C", "D", "+"], 30),
+        (["5", "-2", "4", "C", "D", "9", "+", "+"], 27),
+        (["1", "C"], 0),
+    ],
+)
+def test_examples(operations, expected):
+    assert Solution().calPoints(operations) == expected

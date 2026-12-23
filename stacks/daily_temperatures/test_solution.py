@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_dailyTemperatures_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_dailyTemperatures_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("temperatures", "expected"),
+    [
+        ([73, 74, 75, 71, 69, 72, 76, 73], [1, 1, 4, 2, 1, 1, 0, 0]),
+        ([30, 40, 50, 60], [1, 1, 1, 0]),
+        ([30, 60, 90], [1, 1, 0]),
+    ],
+)
+def test_examples(temperatures, expected):
+    assert Solution().dailyTemperatures(temperatures) == expected

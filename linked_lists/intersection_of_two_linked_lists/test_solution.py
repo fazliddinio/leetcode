@@ -1,15 +1,29 @@
 import pytest
-from solution import Solution
+from helpers import linked_list
+from solution import ListNode, Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_getIntersectionNode_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
+def attach(values, tail):
+    head = linked_list(ListNode, values)
+    if head is None:
+        return tail
+    node = head
+    while node.next:
+        node = node.next
+    node.next = tail
+    return head
 
-def test_getIntersectionNode_2(solution):
-    """Test edge case."""
-    pass
+
+@pytest.mark.parametrize(
+    ("only_a", "only_b", "shared"),
+    [
+        ([4, 1], [5, 6, 1], [8, 4, 5]),
+        ([1, 9, 1], [3], [2, 4]),
+        ([2, 6, 4], [1, 5], []),
+        ([], [], [1]),
+    ],
+)
+def test_finds_the_shared_node(only_a, only_b, shared):
+    tail = linked_list(ListNode, shared)
+    found = Solution().getIntersectionNode(attach(only_a, tail), attach(only_b, tail))
+    assert found is tail

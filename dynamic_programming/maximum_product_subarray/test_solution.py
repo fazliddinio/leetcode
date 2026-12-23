@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_maxProduct_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_maxProduct_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "expected"),
+    [
+        ([2, 3, -2, 4], 6),
+        ([-2, 0, -1], 0),
+    ],
+)
+def test_examples(nums, expected):
+    assert Solution().maxProduct(nums) == expected

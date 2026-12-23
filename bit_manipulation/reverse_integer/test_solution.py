@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_reverse_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_reverse_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("x", "expected"),
+    [
+        (123, 321),
+        (-123, -321),
+        (120, 21),
+    ],
+)
+def test_examples(x, expected):
+    assert Solution().reverse(x) == expected

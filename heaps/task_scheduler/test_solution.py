@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_leastInterval_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_leastInterval_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("tasks", "n", "expected"),
+    [
+        (["A", "A", "A", "B", "B", "B"], 2, 8),
+        (["A", "C", "A", "B", "D", "B"], 1, 6),
+        (["A", "A", "A", "B", "B", "B"], 3, 10),
+    ],
+)
+def test_examples(tasks, n, expected):
+    assert Solution().leastInterval(tasks, n) == expected

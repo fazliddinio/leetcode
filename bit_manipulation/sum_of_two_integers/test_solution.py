@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_getSum_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_getSum_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        (1, 2, 3),
+        (2, 3, 5),
+    ],
+)
+def test_examples(a, b, expected):
+    assert Solution().getSum(a, b) == expected

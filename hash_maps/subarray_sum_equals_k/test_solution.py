@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_subarraySum_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_subarraySum_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "k", "expected"),
+    [
+        ([1, 1, 1], 2, 2),
+        ([1, 2, 3], 3, 2),
+    ],
+)
+def test_examples(nums, k, expected):
+    assert Solution().subarraySum(nums, k) == expected

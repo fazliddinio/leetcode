@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_longestCommonSubsequence_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_longestCommonSubsequence_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("text1", "text2", "expected"),
+    [
+        ("abcde", "ace", 3),
+        ("abc", "abc", 3),
+        ("abc", "def", 0),
+    ],
+)
+def test_examples(text1, text2, expected):
+    assert Solution().longestCommonSubsequence(text1, text2) == expected

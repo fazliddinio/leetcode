@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_reverseBits_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_reverseBits_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (43261596, 964176192),
+        (2147483644, 1073741822),
+    ],
+)
+def test_examples(n, expected):
+    assert Solution().reverseBits(n) == expected

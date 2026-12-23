@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_validTree_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_validTree_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("n", "edges", "expected"),
+    [
+        (5, [[0, 1], [0, 2], [0, 3], [1, 4]], True),
+        (5, [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]], False),
+    ],
+)
+def test_examples(n, edges, expected):
+    assert Solution().validTree(n, edges) is expected

@@ -1,21 +1,16 @@
 import pytest
-import importlib.util
-import os
+from solution import Solution
 
-@pytest.fixture
-def solution():
-    dir_path = os.path.dirname(os.path.abspath(__file__))
-    file_path = os.path.join(dir_path, "solution.py")
-    spec = importlib.util.spec_from_file_location("local_solution", file_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.Solution()
 
-def test_myAtoi_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_myAtoi_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "expected"),
+    [
+        ("42", 42),
+        (" -042", -42),
+        ("1337c0d3", 1337),
+        ("0-1", 0),
+        ("words and 987", 0),
+    ],
+)
+def test_examples(s, expected):
+    assert Solution().myAtoi(s) == expected

@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_rob_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_rob_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "expected"),
+    [
+        ([1, 2, 3, 1], 4),
+        ([2, 7, 9, 3, 1], 12),
+    ],
+)
+def test_examples(nums, expected):
+    assert Solution().rob(nums) == expected

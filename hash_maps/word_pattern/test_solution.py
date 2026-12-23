@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_wordPattern_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_wordPattern_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("pattern", "s", "expected"),
+    [
+        ("abba", "dog cat cat dog", True),
+        ("abba", "dog cat cat fish", False),
+        ("aaaa", "dog cat cat dog", False),
+    ],
+)
+def test_examples(pattern, s, expected):
+    assert Solution().wordPattern(pattern, s) is expected

@@ -1,15 +1,15 @@
 import pytest
-from solution import Solution
+from helpers import tree, tree_values
+from solution import Solution, TreeNode
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_invertTree_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_invertTree_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("root", "expected"),
+    [
+        ([4, 2, 7, 1, 3, 6, 9], [4, 7, 2, 9, 6, 3, 1]),
+        ([2, 1, 3], [2, 3, 1]),
+        ([], []),
+    ],
+)
+def test_examples(root, expected):
+    assert tree_values(Solution().invertTree(tree(TreeNode, root))) == expected

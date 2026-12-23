@@ -11,6 +11,12 @@ Brute: O(m + n) / O(m) — Store all nodes of list A in a hash set, find first m
 from typing import Optional
 
 
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
 class Solution:
 
     def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> Optional[ListNode]:

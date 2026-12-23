@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_nextGreaterElements_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_nextGreaterElements_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "expected"),
+    [
+        ([1, 2, 1], [2, -1, 2]),
+        ([1, 2, 3, 4, 3], [2, 3, 4, -1, 4]),
+    ],
+)
+def test_examples(nums, expected):
+    assert Solution().nextGreaterElements(nums) == expected

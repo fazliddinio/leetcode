@@ -1,15 +1,22 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_maximalRectangle_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_maximalRectangle_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("matrix", "expected"),
+    [
+        (
+            [
+                ["1", "0", "1", "0", "0"],
+                ["1", "0", "1", "1", "1"],
+                ["1", "1", "1", "1", "1"],
+                ["1", "0", "0", "1", "0"],
+            ],
+            6,
+        ),
+        ([["0"]], 0),
+        ([["1"]], 1),
+    ],
+)
+def test_examples(matrix, expected):
+    assert Solution().maximalRectangle(matrix) == expected

@@ -1,15 +1,14 @@
 import pytest
-from solution import Solution
+from helpers import tree
+from solution import Solution, TreeNode
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_maxDepth_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_maxDepth_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("root", "expected"),
+    [
+        ([3, 9, 20, None, None, 15, 7], 3),
+        ([1, None, 2], 2),
+    ],
+)
+def test_examples(root, expected):
+    assert Solution().maxDepth(tree(TreeNode, root)) == expected

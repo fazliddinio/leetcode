@@ -11,6 +11,12 @@ Brute: O(N log N) / O(N) — Collect all values into array, sort, write back to 
 from typing import Optional
 
 
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
 class Solution:
 
     def sortList(self, head: Optional[ListNode]) -> Optional[ListNode]:

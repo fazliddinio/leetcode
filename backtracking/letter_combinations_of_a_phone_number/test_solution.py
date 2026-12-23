@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_letterCombinations_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_letterCombinations_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("digits", "expected"),
+    [
+        ("23", ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"]),
+        ("2", ["a", "b", "c"]),
+    ],
+)
+def test_examples(digits, expected):
+    assert Solution().letterCombinations(digits) == expected

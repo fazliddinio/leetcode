@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_climbStairs_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_climbStairs_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (2, 2),
+        (3, 3),
+    ],
+)
+def test_examples(n, expected):
+    assert Solution().climbStairs(n) == expected

@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_removeDuplicates_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_removeDuplicates_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "expected"),
+    [
+        ("abbaca", "ca"),
+        ("azxxzy", "ay"),
+    ],
+)
+def test_examples(s, expected):
+    assert Solution().removeDuplicates(s) == expected

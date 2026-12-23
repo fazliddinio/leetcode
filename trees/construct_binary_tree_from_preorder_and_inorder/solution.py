@@ -11,6 +11,13 @@ Brute: O(n^2) — Recursive with list slicing and index() lookups each time.
 from typing import List, Optional
 
 
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
 class Solution:
 
     def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:

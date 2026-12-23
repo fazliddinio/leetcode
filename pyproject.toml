@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib -q"
+python_files = ["test_solution.py", "tests.py"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

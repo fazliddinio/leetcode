@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_partition_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_partition_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("s", "expected"),
+    [
+        ("aab", [["a", "a", "b"], ["aa", "b"]]),
+        ("a", [["a"]]),
+    ],
+)
+def test_examples(s, expected):
+    assert Solution().partition(s) == expected

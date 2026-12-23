@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_solveNQueens_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_solveNQueens_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (4, [[".Q..", "...Q", "Q...", "..Q."], ["..Q.", "Q...", "...Q", ".Q.."]]),
+        (1, [["Q"]]),
+    ],
+)
+def test_examples(n, expected):
+    assert Solution().solveNQueens(n) == expected

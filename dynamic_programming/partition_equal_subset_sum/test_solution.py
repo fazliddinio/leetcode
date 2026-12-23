@@ -1,15 +1,13 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_canPartition_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_canPartition_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("nums", "expected"),
+    [
+        ([1, 5, 11, 5], True),
+        ([1, 2, 3, 5], False),
+    ],
+)
+def test_examples(nums, expected):
+    assert Solution().canPartition(nums) is expected

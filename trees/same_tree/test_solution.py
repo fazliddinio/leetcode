@@ -1,15 +1,15 @@
 import pytest
-from solution import Solution
+from helpers import tree
+from solution import Solution, TreeNode
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_isSameTree_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_isSameTree_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("p", "q", "expected"),
+    [
+        ([1, 2, 3], [1, 2, 3], True),
+        ([1, 2], [1, None, 2], False),
+        ([1, 2, 1], [1, 1, 2], False),
+    ],
+)
+def test_examples(p, q, expected):
+    assert Solution().isSameTree(tree(TreeNode, p), tree(TreeNode, q)) is expected

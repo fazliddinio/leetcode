@@ -1,15 +1,14 @@
 import pytest
 from solution import Solution
 
-@pytest.fixture
-def solution():
-    return Solution()
 
-def test_alienOrder_1(solution):
-    """Test basic case."""
-    # TODO: Fill with real inputs/outputs from problem
-    pass
-
-def test_alienOrder_2(solution):
-    """Test edge case."""
-    pass
+@pytest.mark.parametrize(
+    ("words", "expected"),
+    [
+        (["wrt", "wrf", "er", "ett", "rftt"], "wertf"),
+        (["z", "x"], "zx"),
+        (["z", "x", "z"], ""),
+    ],
+)
+def test_examples(words, expected):
+    assert Solution().alienOrder(words) == expected
